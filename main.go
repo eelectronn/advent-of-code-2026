@@ -6,7 +6,7 @@ import (
 )
 
 func main() {
-	day := 1
+	day := 2
 
 	sample := false
 	// sample := true
