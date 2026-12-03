@@ -33,7 +33,6 @@ func (d *day02) SolvePartOne(input []byte) string {
 }
 
 func (d *day02) SolvePartTwo(input []byte) string {
-	// s := "roygbv"
 	maxDistOrder := "rvbgyo"
 
 	freq := make(map[rune]int)
