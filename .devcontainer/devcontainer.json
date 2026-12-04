@@ -13,7 +13,8 @@
 				"GitHub.copilot",
 				"GitHub.copilot-chat",
 				"ms-azuretools.vscode-docker",
-				"golang.go"
+				"golang.go",
+				"vscodevim.vim"
 			],
 			"settings": {
 				"files.autoSave": "afterDelay",
