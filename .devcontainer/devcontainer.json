@@ -1,41 +1,35 @@
 {
-	"name": "Fedora",
-	"build": {
-		"dockerfile": "Dockerfile"
-	},
-	"mounts": [
-		// "source=${localEnv:HOME}/.ssh,target=/root/.ssh"
-	],
-	"remoteUser": "root",
-	"customizations": {
-		"vscode": {
-			"extensions": [
-				"GitHub.copilot",
-				"GitHub.copilot-chat",
-				"ms-azuretools.vscode-docker",
-				"golang.go",
-				"vscodevim.vim"
-			],
-			"settings": {
-				"files.autoSave": "afterDelay",
-				"editor.formatOnSave": true,
-				"editor.semanticHighlighting.enabled": false,
-				"terminal.integrated.defaultProfile.linux": "zsh",
-				"remote.containers.mountSsh": true,
-				"terminal.integrated.profiles.linux": {
-					"zsh": {
-						"path": "/usr/bin/zsh"
-					}
-				}
-			}
-		}
-	},
-	"runArgs": [
-		"--init",
-		"-v",
-		"${localEnv:SSH_AUTH_SOCK}:/ssh-agent"
-	],
-	"containerEnv": {
-		"SSH_AUTH_SOCK": "/ssh-agent"
-	}
+    "name": "Fedora",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "mounts": [
+        "source=${localEnv:SSH_AUTH_SOCK},target=/ssh-agent,type=bind"
+    ],
+    "containerEnv": {
+        "SSH_AUTH_SOCK": "/ssh-agent"
+    },
+    "remoteUser": "root",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "GitHub.copilot",
+                "GitHub.copilot-chat",
+                "ms-azuretools.vscode-docker",
+                "golang.go",
+                "vscodevim.vim"
+            ],
+            "settings": {
+                "files.autoSave": "afterDelay",
+                "editor.formatOnSave": true,
+                "editor.semanticHighlighting.enabled": false,
+                "terminal.integrated.defaultProfile.linux": "zsh",
+                "terminal.integrated.profiles.linux": {
+                    "zsh": {
+                        "path": "/usr/bin/zsh"
+                    }
+                }
+            }
+        }
+    }
 }

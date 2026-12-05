@@ -15,7 +15,7 @@ var solvers = map[int]Solver{
 	2: &day02{},
 	3: &day03{},
 	4: &day04{},
-	// 5:  &day05{},
+	5: &day05{},
 	// 6:  &day06{},
 	// 7:  &day07{},
 	// 8:  &day08{},
